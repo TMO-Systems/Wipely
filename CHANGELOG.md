@@ -4,7 +4,7 @@ Alle bemerkenswerten Änderungen an Wipely werden hier dokumentiert.
 Format orientiert sich lose an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/);
 Versionsschema folgt [SemVer](https://semver.org/lang/de/).
 
-## [1.0.8] — unveröffentlicht
+## [1.0.8] — 2026-12-23
 
 ### Behoben
 - Einrichtung: „Zurück“ und „Weiter“ werden bei kleinem Fenster nicht mehr abgeschnitten.

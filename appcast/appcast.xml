@@ -40,6 +40,30 @@
         <language>de</language>
 
         <item>
+            <title>Version 1.0 (Build 8)</title>
+            <pubDate>Wed, 23 Dec 2026 20:26:20 +0000</pubDate>
+            <sparkle:version>8</sparkle:version>
+            <sparkle:shortVersionString>1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h2>Wipely 1.0 (Build 8) — Korrekturen</h2>
+
+                <ul>
+                    <li><strong>Einrichtung:</strong> „Zurück“ und „Weiter“ sind jetzt auch bei kleinem Fenster immer sichtbar.</li>
+
+                    <li><strong>Klarer Hinweis:</strong> Vorzeitig beendest du eine Reinigung mit dem Ladekabel: kurz abziehen und wieder einstecken. Der Ein-/Ausschalter schaltet den Mac aus und ist nur für den Notfall gedacht.</li>
+                </ul>
+
+                <p>Deine Reinigungs-Historie und eigenen Modi bleiben unverändert.</p>
+            ]]></description>
+            <enclosure
+                url="https://wipely.tmo-systems.de/Wipely-1.0-b8.dmg"
+                sparkle:edSignature="M534BWjLrsc7AOI0ICsG0vaElbF7266xbSozcnDFwUfIOmJkJo4Ubh6nnpQoyPvE2p4l+7xAYgcsOEVy+RshDQ==" length="2083634"
+                type="application/octet-stream"
+            />
+        </item>
+
+        <item>
             <title>Version 1.0 (Build 7)</title>
             <pubDate>Wed, 23 Dec 2026 20:09:38 +0000</pubDate>
             <sparkle:version>7</sparkle:version>
