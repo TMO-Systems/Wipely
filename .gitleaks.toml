@@ -9,7 +9,6 @@ useDefault = true
 [allowlist]
 description = "Wipely-spezifische Allow-Liste"
 paths = [
-    '''legal/wipely-site/.*''',     # Webseiten-Demo-Inhalte
     '''docs/.*\.md''',                # Doku darf Beispiel-Strings enthalten
     '''CHANGELOG\.md''',
     '''SECURITY\.md''',
