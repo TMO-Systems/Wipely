@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!--
+        Wipely Privacy Manifest
+
+        Apple verlangt seit macOS 14 / iOS 17 ein PrivacyInfo.xcprivacy
+        für Apps, die "Required Reason APIs" nutzen. Wipely nutzt aktuell
+        UserDefaults (CA92.1). Andere häufige Required-Reason-APIs werden
+        NICHT genutzt:
+          - File Timestamp APIs: nicht verwendet (SwiftData kapselt das)
+          - Disk Space APIs:     nicht verwendet
+          - Active Keyboard APIs: nicht verwendet
+          - System Boot Time:    nicht verwendet
+
+        Tracking:           Nein
+        Tracking Domains:   keine
+        Datensammlung:      keine (für Tracking, Analytics oder Werbung)
+
+        Siehe docs/PRIVACY.md für die technische Privacy-Architektur und
+        die offizielle Datenschutzerklärung unter
+        https://wipely.tmo-systems.de/datenschutz.
+    -->
+
+    <key>NSPrivacyTracking</key>
+    <false/>
+
+    <key>NSPrivacyTrackingDomains</key>
+    <array/>
+
+    <key>NSPrivacyCollectedDataTypes</key>
+    <array/>
+
+    <key>NSPrivacyAccessedAPITypes</key>
+    <array>
+        <!-- UserDefaults: Settings, Streak-Stand, Theme — alles lokal. -->
+        <dict>
+            <key>NSPrivacyAccessedAPIType</key>
+            <string>NSPrivacyAccessedAPICategoryUserDefaults</string>
+            <key>NSPrivacyAccessedAPITypeReasons</key>
+            <array>
+                <!-- CA92.1: Access info from same app, per documentation -->
+                <string>CA92.1</string>
+            </array>
+        </dict>
+    </array>
+</dict>
+</plist>

@@ -1,0 +1,25 @@
+# gitleaks configuration for Wipely
+#
+# Aktiviert die Standard-Detektoren und whitelisted bekannte False-
+# Positives (Public-Key-Snippets in Doku).
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Wipely-spezifische Allow-Liste"
+paths = [
+    '''legal/wipely-site/.*''',     # Webseiten-Demo-Inhalte
+    '''docs/.*\.md''',                # Doku darf Beispiel-Strings enthalten
+    '''CHANGELOG\.md''',
+    '''SECURITY\.md''',
+]
+
+regexes = [
+    # Sparkle Public-Key — per Definition nicht geheim
+    '''/hGJ6EiMwV6/W/GmTe07aqjdR/QoIvHPKAs5GhQhmDw=''',
+    # Apple Team ID — nicht geheim
+    '''58F5KGXBWA''',
+    # EdDSA-Signaturen im Appcast — Signaturen, keine Secrets
+    '''sparkle:edSignature=''',
+]

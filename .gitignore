@@ -1,0 +1,102 @@
+# =============================================================================
+# Wipely — .gitignore
+# =============================================================================
+# Diese Datei sagt Git, welche Dateien es IGNORIEREN soll (nicht versionieren).
+# Vergleichbar mit einer .gitignore in einem PHP-Projekt, wo vendor/, node_modules/
+# und .env rausgehalten werden.
+#
+# Grundregel:
+#   - Quellcode + Projekt-Konfiguration  →  committen
+#   - Build-Output + Caches + Nutzer-Settings  →  ignorieren
+# =============================================================================
+
+
+# -----------------------------------------------------------------------------
+# macOS-System-Dateien
+# -----------------------------------------------------------------------------
+# Der Finder legt in JEDEM Ordner eine .DS_Store an (Icon-Positionen etc.).
+# Das erzeugt Git-Noise ohne jeden Nutzen — konsequent ausschließen.
+.DS_Store
+.AppleDouble
+.LSOverride
+
+
+# -----------------------------------------------------------------------------
+# Xcode — nutzer-spezifische Dateien
+# -----------------------------------------------------------------------------
+# xcuserdata/ enthält: geöffnete Tabs, Breakpoints, Window-Layout, Scheme-Sichtbarkeit.
+# Das ist PER ENTWICKLER unterschiedlich — gehört nicht ins Repo.
+#
+# Shared Schemes (für CI, Team-Builds) liegen unter xcshareddata/ und BLEIBEN drin.
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+
+
+# -----------------------------------------------------------------------------
+# Xcode — Build-Output
+# -----------------------------------------------------------------------------
+# Alles, was beim Kompilieren entsteht. Reproduzierbar aus dem Source —
+# also kein Grund, den binären Ballast im Repo zu speichern.
+build/
+DerivedData/
+*.moved-aside
+
+
+# -----------------------------------------------------------------------------
+# Swift Package Manager
+# -----------------------------------------------------------------------------
+# .build/ ist SPM's lokaler Cache, braucht kein Repo.
+# Package.resolved (pinnt Dependency-Versionen) BLEIBT im Repo — reproduzierbare Builds.
+# Aktuell haben wir sowieso keine Packages (null externe Dependencies), aber
+# falls das MVP später mal First-Party-Apple-Libraries nutzt, ist die Regel da.
+.build/
+.swiftpm/xcode/package.xcworkspace/xcuserdata/
+
+
+# -----------------------------------------------------------------------------
+# Swift-Tooling-Artefakte
+# -----------------------------------------------------------------------------
+*.hmap
+*.ipa
+*.dSYM
+*.dSYM.zip
+
+
+# -----------------------------------------------------------------------------
+# Release-Artefakte (ab Phase 4)
+# -----------------------------------------------------------------------------
+# DMG und gezippte Apps entstehen beim Notarisieren/Releasen.
+# Die werden außerhalb vom Repo geteilt (Direct Download Link, Release-Asset),
+# nicht im Git verewigt.
+*.dmg
+*.app.zip
+
+# Build-Output-Ordner des release.sh-Scripts (Export, ExportOptions,
+# appcast-entry.xml Zwischenstand etc.)
+build/
+
+
+# -----------------------------------------------------------------------------
+# Geheime Schlüssel — NIE ins Git
+# -----------------------------------------------------------------------------
+# App Store Connect API-Keys (.p8) werden von Apple nur EINMAL zum
+# Download angeboten. Wenn einer versehentlich committed wird, muss der
+# komplette Key neu generiert werden. Pauschal alle Key-/Zertifikats-
+# Endungen filtern, inklusive der Apple-Standard-Benennung AuthKey_*.p8.
+*.p8
+*.pem
+*.cer
+AuthKey_*.p8
+AuthKey_*.json
+
+
+# -----------------------------------------------------------------------------
+# Temporäre Dateien, Editor-Caches
+# -----------------------------------------------------------------------------
+*.log
+*.tmp
+*~
+.vscode/
+.idea/

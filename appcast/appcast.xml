@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Wipely — Sparkle Appcast Feed
+
+    Dieses Dokument listet alle veröffentlichten Wipely-Versionen für
+    die In-App-Update-Prüfung via Sparkle. Die laufende Wipely-App
+    lädt diese Datei alle 24 h von
+    https://wipely.tmo-systems.de/appcast.xml
+    und vergleicht die neueste <item>-Version mit der installierten.
+
+    Neue Version veröffentlichen
+    ════════════════════════════
+    1. In Xcode archivieren (Product → Archive, Release-Direct-Scheme)
+    2. scripts/release.sh <version> <build> ausführen
+    3. Den generierten <item>-Block aus build/appcast-entry.xml
+       DIREKT NACH <language>de</language> in diese Datei einfügen
+       (Sparkle liest die oberste <item>-Entry als "neueste")
+    4. Release-Notes sinnvoll füllen
+    5. Diese appcast.xml + das neue .dmg nach
+       https://wipely.tmo-systems.de/ hochladen
+
+    EdDSA-Signatur
+    ══════════════
+    Jedes <enclosure> trägt ein sparkle:edSignature-Attribut, das
+    mit unserem privaten Sparkle-Key signiert wurde. Der Public Key
+    ist in Wipely's Info.plist (SUPublicEDKey) eingebrannt. Sparkle
+    lehnt jedes Update ab, dessen Signatur nicht passt — selbst wenn
+    ein Angreifer einen manipulierten Appcast-Feed unterjubeln könnte.
+
+    Namensraum
+    ══════════
+    xmlns:sparkle ist verbindlich, der 2006-Namespace-String darf
+    NICHT geändert werden (sonst ignoriert Sparkle die Einträge).
+-->
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle">
+    <channel>
+        <title>Wipely</title>
+        <link>https://wipely.tmo-systems.de/</link>
+        <description>Official Wipely update feed from TMO Systems</description>
+        <language>de</language>
+
+        <item>
+            <title>Version 1.0 (Build 6)</title>
+            <pubDate>Wed, 25 Nov 2026 16:07:14 +0000</pubDate>
+            <sparkle:version>6</sparkle:version>
+            <sparkle:shortVersionString>1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h2>Wipely 1.0 (Build 6) — Wartungs-Update</h2>
+
+                <ul>
+                    <li><strong>Verbessert:</strong> Interne Anpassungen.</li>
+
+                    <li><strong>Unter der Haube:</strong> Kleinere Aufräumarbeiten am Build-Prozess. An Funktionen und Bedienung ändert sich nichts, deine Reinigungs-Historie und eigenen Modi bleiben unverändert.</li>
+                </ul>
+            ]]></description>
+            <enclosure
+                url="https://wipely.tmo-systems.de/Wipely-1.0-b6.dmg"
+                sparkle:edSignature="ssFID5lnP9rdjYOpSyPqms0dceiFHLnSdxoxIou+HW3G/iH/+h2MGgaIgkF3XzK+VmUX2uRzFRFG9X9sdcKRDA==" length="2871282"
+                type="application/octet-stream"
+            />
+        </item>
+
+        <item>
+            <title>Version 1.0 (Build 5)</title>
+            <pubDate>Wed, 25 Nov 2026 12:55:01 +0000</pubDate>
+            <sparkle:version>5</sparkle:version>
+            <sparkle:shortVersionString>1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h2>Wipely 1.0 (Build 5) — Kompatibilitäts-Update</h2>
+
+                <p><strong>Geprüft für macOS 27.</strong></p>
+
+                <ul>
+                    <li><strong>Kompatibilität:</strong> Wipely wurde mit Xcode 27 und dem macOS-27-SDK gebaut und getestet. Es läuft weiterhin ab macOS 26.0 sowie auf macOS 27.</li>
+
+                    <li><strong>Verbessert:</strong> Der Update-Mechanismus (Sparkle) wurde auf Version 2.10.1 aktualisiert.</li>
+
+                    <li><strong>Unter der Haube:</strong> Interne Anpassungen für den kommenden Swift-6-Compiler. An Funktionen und Bedienung ändert sich nichts, deine Reinigungs-Historie und eigenen Modi bleiben unverändert.</li>
+                </ul>
+            ]]></description>
+            <enclosure
+                url="https://wipely.tmo-systems.de/Wipely-1.0.dmg"
+                sparkle:edSignature="DMD/Laz8Ae+S9eVrNhFElL1oPm2qEIVb/xDTt7MnVvkWJqwD3YgIkpsHYho0KerzmpxCrmM3lT0ManeHHB7cAg==" length="2871312"
+                type="application/octet-stream"
+            />
+        </item>
+
+        <item>
+            <title>Version 1.0 (Build 4)</title>
+            <pubDate>Sat, 23 May 2026 09:29:52 +0000</pubDate>
+            <sparkle:version>4</sparkle:version>
+            <sparkle:shortVersionString>1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h2>Wipely 1.0 (Build 4) — Hotfix</h2>
+                <p><strong>Wichtiger Hotfix für macOS 26.3.1+</strong></p>
+                <ul>
+                    <li><strong>Behoben:</strong> Wipely konnte auf macOS 26.3.1 nicht mehr starten, wenn auf dem Mac eine ältere Wipely-Version (1.0(2) oder früher) mit aktivem iCloud-Sync installiert war. Eine alte CoreData-CloudKit-Metadata führte zu einem Apple-internen Crash beim App-Start. Wipely räumt jetzt diese Legacy-Spuren beim ersten Start automatisch in einen Quarantäne-Ordner (<code>~/Library/Application Support/Wipely/quarantine/</code>) und startet mit frischer Datenbasis.</li>
+                    <li><strong>Hinweis für betroffene User:</strong> Wenn dieser Hotfix bei dir den Cleanup-Pfad auslöst, geht deine bisherige Reinigungs-Historie und deine eigenen Modi lokal verloren. Die alten Dateien bleiben aber im Quarantäne-Ordner liegen und können bei Bedarf manuell wiederhergestellt werden.</li>
+                    <li><strong>Hardening:</strong> 4 neue automatische Regression-Tests verhindern, dass dieses Crash-Szenario in zukünftigen Versionen erneut auftritt.</li>
+                </ul>
+            ]]></description>
+            <enclosure
+                url="https://wipely.tmo-systems.de/Wipely-1.0.dmg"
+                sparkle:edSignature="aCbn2cwDRsal+q8NWFcugS7ZMZNo0uIiMBEQqOsytIFgcWUy8XG69Cw54Layt2uigf9dJtx+Xhp7ct9qwIdoCQ==" length="2880155"
+                type="application/octet-stream"
+            />
+        </item>
+
+        <item>
+            <title>Version 1.0 (Build 3)</title>
+            <pubDate>Wed, 13 May 2026 08:50:06 +0000</pubDate>
+            <sparkle:version>3</sparkle:version>
+            <sparkle:shortVersionString>1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h2>Wipely 1.0 (Build 3)</h2>
+                <ul>
+                    <li>Neu: Statistik-Fenster (⌘⇧S) mit Heatmap, Streak-Counter und Modus-Verteilung</li>
+                    <li>Neu: 12 Badges, die du beim Reinigen freischaltest — mit Live-Toast bei Unlock</li>
+                    <li>Neu: Streak mit Freeze-Mechanik — verpasste Tage werden automatisch gerettet (rückgängig machbar)</li>
+                    <li>Neu: 3 zusätzliche Themes (Forest, Sunset, Lavender), alle WCAG-2.2-AAA-konform</li>
+                    <li>Neu: Theme-Auswahl direkt im Onboarding</li>
+                    <li>Neu: Vollständiges Daten-Backup als JSON (Export + Import) mit SHA256-Integritätsprüfung</li>
+                    <li>Neu: Backup-Import-Undo — versehentlich falsche Datei importiert? 7 Tage Zeit zum Rückgängig-Machen</li>
+                    <li>Neu: Zeitraum-Filter im Statistik-Fenster (30 Tage / 90 Tage / 1 Jahr / Alles)</li>
+                    <li>Verbessert: Theme-Farbe zieht sich jetzt konsistent durch die ganze App (Buttons, Cards, Logo, Heatmap)</li>
+                    <li>Verbessert: Umfassende Sicherheits-Härtung (Backup-Integrität)</li>
+                    <li>Behoben: Doppeltes Haptik-Feedback bei Klicks auf Buttons mit Force-Touch-Trackpad</li>
+                    <li>Verbessert: Lokalisierung 100 % in 5 Sprachen (DE, EN, FR, ES, IT)</li>
+                </ul>
+            ]]></description>
+            <enclosure
+                url="https://wipely.tmo-systems.de/Wipely-1.0.dmg"
+                sparkle:edSignature="yhXMSeR+sjHYJVZfPjbTGT6cAhPQL7jF4YqVsl2EyAAiqxtFtCCySBl1+Q61iyDbbEtB/N3PVJzXTrZ4rAq6Cw==" length="2849319"
+                type="application/octet-stream"
+            />
+        </item>
+
+        <item>
+            <title>Version 1.0 (Build 2)</title>
+            <pubDate>Fri, 24 Apr 2026 21:40:38 +0000</pubDate>
+            <sparkle:version>2</sparkle:version>
+            <sparkle:shortVersionString>1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h2>Wipely 1.0</h2>
+                <ul>
+                    <li>Schnellreinigung (60 s) + Rundum-Pflege (3 min)</li>
+                    <li>Eigene Reinigungs-Modi frei konfigurierbar</li>
+                    <li>Fünf Sprachen, WCAG 2.2 AAA</li>
+                    <li>Privacy-first: keine Datenerfassung, keine Netzwerk-Zugriffe außer dem Update-Check</li>
+                </ul>
+            ]]></description>
+            <enclosure
+                url="https://wipely.tmo-systems.de/Wipely-1.0.dmg"
+                sparkle:edSignature="6KHcemsvueaJrbm0zos1FpIbcdHcoYXf1nCFompqMVMFCA6XfWGkXelK1Gcb4tx3aFhF/cmNEO38Fk7HynVKAg==" length="2435393"
+                type="application/octet-stream"
+            />
+        </item>
+
+    </channel>
+</rss>

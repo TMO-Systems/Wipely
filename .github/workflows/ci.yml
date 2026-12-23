@@ -1,0 +1,145 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build + Test
+    # macos-26-Runner (Xcode 26.6) — passt zum Deployment-Target 26.x.
+    runs-on: macos-26
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Show toolchain
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Resolve SPM dependencies
+        working-directory: Wipely
+        run: xcodebuild -resolvePackageDependencies -scheme Wipely
+
+      - name: Build (Debug)
+        working-directory: Wipely
+        # `generic/platform=macOS` für Cross-Compile auf älteren
+        # Runnern. F-04-Fix: kein `|| true`, set -o pipefail aktiv.
+        run: |
+          set -o pipefail
+          if command -v xcpretty >/dev/null 2>&1; then
+            xcodebuild build \
+                -scheme Wipely \
+                -configuration Debug \
+                -destination 'generic/platform=macOS' \
+                CODE_SIGNING_ALLOWED=NO | xcpretty
+          else
+            xcodebuild build \
+                -scheme Wipely \
+                -configuration Debug \
+                -destination 'generic/platform=macOS' \
+                CODE_SIGNING_ALLOWED=NO
+          fi
+
+      - name: Build tests (compile-check only)
+        working-directory: Wipely
+        # `xcodebuild test` hängt auf dem Runner ("test runner hung before
+        # establishing connection"): die Tests laufen app-gehostet und
+        # brauchen eine GUI-Session. Daher nur `build-for-testing`;
+        # echte Test-Runs passieren lokal vor jedem Push
+        run: |
+          set -o pipefail
+          if command -v xcpretty >/dev/null 2>&1; then
+            xcodebuild build-for-testing \
+                -scheme Wipely \
+                -destination 'generic/platform=macOS' \
+                CODE_SIGNING_ALLOWED=NO \
+                -only-testing:WipelyTests | xcpretty
+          else
+            xcodebuild build-for-testing \
+                -scheme Wipely \
+                -destination 'generic/platform=macOS' \
+                CODE_SIGNING_ALLOWED=NO \
+                -only-testing:WipelyTests
+          fi
+
+  secrets-scan:
+    name: Secret-Scan (gitleaks)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # gitleaks-Binary direkt — die OSS-Binary ist Apache-2.0,
+      # `gitleaks-action` selbst ist kommerziell für Org-Repos.
+      # Wir installieren das Binary über GitHub Releases und führen
+      # es händisch aus → keine Lizenz nötig, gleicher Effekt.
+      - name: Install gitleaks binary
+        run: |
+          GITLEAKS_VERSION="8.21.2"
+          curl -sSL -o /tmp/gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          sudo mv /tmp/gitleaks /usr/local/bin/gitleaks
+          gitleaks version
+
+      - name: Scan repository
+        run: |
+          gitleaks detect \
+            --source . \
+            --config .gitleaks.toml \
+            --redact \
+            --verbose \
+            --no-banner \
+            --exit-code 1
+
+  logging-privacy:
+    name: Logging Privacy (no PII leak)
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Setup Python (für den Linter-Parser)
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.x"
+
+      - name: Check all WipelyLogger interpolations have privacy:-annotation
+        run: bash scripts/checks/check-logging-privacy.sh
+
+  swiftlint:
+    name: Lint
+    runs-on: macos-26
+    timeout-minutes: 5
+    # F-08-Fix: Kein `continue-on-error` mehr — Lint-Fehler färben den
+    # Workflow rot. Wer einen Bug-fix dringend mergen will, kann Lint
+    # in der `.swiftlint.yml` über `disabled_rules` für die spezifische
+    # Stelle ausnehmen.
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install SwiftLint
+        run: brew install swiftlint
+
+      - name: Run SwiftLint
+        # Kein `--strict` → Warnings färben den Build nicht rot.
+        # Echte Bug-Patterns sind in .swiftlint.yml als `severity: error`
+        # markiert (force_cast). Stilistik bleibt Warning-Level.
+        run: swiftlint lint --reporter github-actions-logging Wipely/Wipely

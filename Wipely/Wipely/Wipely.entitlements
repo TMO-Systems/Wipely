@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>com.apple.security.app-sandbox</key>
+	<true/>
+	<key>com.apple.security.files.user-selected.read-write</key>
+	<true/>
+	<!--
+		iCloud / CloudKit (entfernt 2026-04-27).
+
+		Auch mit `ModelConfiguration(cloudKitDatabase: .none)` startet
+		SwiftData unter macOS 26 das CoreData-CloudKit-Mirroring
+		automatisch, sobald die Entitlements gesetzt sind UND ein
+		CloudKit-kompatibles Schema vorliegt. Der Setup crasht dann
+		bei jedem Launch (Apple-internes os_crash, nicht catchable),
+		bevor der User die Chance hat, iCloud-Sync zu deaktivieren.
+
+		Deshalb sind die Entitlements jetzt bewusst nicht mehr
+		eingebunden. Der iCloud-Sync-Code in `WipelyApp` und
+		`SettingsView` ist entsprechend versteckt.
+
+		Reaktivierung später (für 1.0(4) oder 1.1):
+		  1. In Xcode: Signing & Capabilities → „+ Capability" →
+		     iCloud + CloudKit + Container `iCloud.de.jeskekox.Wipely`
+		     (schreibt diese Datei + Wipely-Release.entitlements)
+		  2. `Self.iCloudSyncUIEnabled = true` in SettingsView
+		  3. `cloudKitDatabase: .private(...)`-Config in WipelyApp
+		     wieder einkommentieren
+	-->
+</dict>
+</plist>

@@ -1,0 +1,41 @@
+# SwiftLint-Konfiguration für Wipely.
+#
+# Pragmatik: Wir wollen ECHTE Bug-Patterns als Errors (force_cast,
+# implicitly_unwrapped_optional), aber stilistische Drift NICHT zum
+# Build-Stopper machen. Die Codebase ist von einer Person geschrieben —
+# Stil-Streit ist Selbstgespräch.
+
+included:
+  - Wipely/Wipely
+
+excluded:
+  - Wipely/Wipely.xcodeproj
+  - DerivedData
+  - .build
+  - Wipely/WipelyTests
+  - Wipely/WipelyUITests
+
+# Wir aktivieren EXPLIZIT nur die Korrektheits-Regeln. Stilistisches
+# (Kommas, Zeilen-Umbrüche, Self-Referenzen) bleibt aus.
+only_rules:
+  - force_cast            # SUPER selten korrekt → error
+  - force_try             # in Tests ok, in Code defensiv schreiben
+  - empty_count           # `count == 0` → `isEmpty`
+  - unused_optional_binding
+  - redundant_void_return
+
+# Force-try in Tests ist legitim — Tests dürfen rough sein.
+# `force_unwrapping` und `force_try` sind in `only_rules` als
+# Warnings konfigurierbar, aber Tests sind sowieso excluded oben.
+
+force_try:
+  severity: warning
+
+force_cast:
+  severity: error
+
+empty_count:
+  severity: warning
+
+# Reporter für GitHub-Annotations
+reporter: "github-actions-logging"

@@ -1,0 +1,40 @@
+version: 2
+
+# Wipely Dependabot-Konfiguration
+#
+# - SPM: Sparkle ist unsere einzige externe Dependency. Wir wollen
+#   sofort wissen, wenn ein Update verfügbar ist (Security oder
+#   Bugfix). Major-Bumps kommen ebenfalls als PR — dann gründlich
+#   auf API-Änderungen prüfen.
+# - github-actions: CI-Workflows up-to-date halten.
+#
+# Frequenz: wöchentlich Montags — passt zum Cron-Schedule im CI.
+
+updates:
+  - package-ecosystem: "swift"
+    directory: "/Wipely"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Berlin"
+    open-pull-requests-limit: 5
+    labels:
+      - "dependencies"
+      - "security"
+    commit-message:
+      prefix: "deps"
+      include: "scope"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Berlin"
+    open-pull-requests-limit: 3
+    labels:
+      - "ci"
+    commit-message:
+      prefix: "ci"

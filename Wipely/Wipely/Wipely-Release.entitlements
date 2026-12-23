@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <!--
+        Entitlements für den Release-Build (Developer-ID-signiert, notarisiert,
+        außerhalb des Mac App Store verteilt).
+
+        ===========================================================
+        SECURITY-DECISION: KEIN app-sandbox (Stand 2026-05-13)
+        ===========================================================
+        Accepted Risk, dokumentierter Trade-off:
+        Sparkle 2 (unser Auto-Updater) würde im Sandbox-Modus zwei
+        XPC-Services + erheblichen Setup-Overhead verlangen. Direct-
+        distributed macOS-Apps sind in aller Regel nicht sandboxed
+        (Rectangle, Bartender, BetterDisplay etc.).
+
+        KONSEQUENZ: ein erfolgreicher Code-Execution-Exploit gegen
+        Wipely hat Zugriff auf das gesamte User-Home. Mitigation:
+        - Hardened Runtime AN (Pflicht für Notarisierung)
+        - Notarisierung über Apple Notary Service
+        - Keine bekannten unsicheren Input-Pfade: kein WebView, kein
+          eval, kein dynamischer Code-Load. Einziger nennenswerter
+          Input-Vektor ist Backup-Import (siehe BackupImporter.swift
+          mit Größen-Limit + String-Clamping).
+        - Sparkle prüft DMG-Updates via EdDSA-Signatur — kein
+          unsignierter Auto-Update-Pfad möglich.
+
+        NEU-EVALUIERUNG: bei nächstem Major-Sprung (v1.1 oder v2.0)
+        sollte das Sandbox-Trade-off neu durchgespielt werden,
+        idealerweise mit Sparkle-Sandbox-XPC-Services. Dieser
+        Kommentar ist die offizielle Erinnerung.
+
+        Hardened Runtime → aktiv (in Build Settings).
+        iCloud / CloudKit → entfernt 2026-04-27 (siehe
+        Wipely.entitlements für Begründung + Reaktivierungs-Pfad).
+    -->
+</dict>
+</plist>

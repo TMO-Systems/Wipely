@@ -1,0 +1,11 @@
+# CODEOWNERS — Pull-Request-Review-Anforderung
+# Doku: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+
+# Default-Owner für alles
+*                            @timokox
+
+# Security-kritische Pfade — doppelter Review-Layer in Zukunft
+/Wipely/Wipely/Core/Persistence/     @timokox
+/scripts/                            @timokox
+/.github/workflows/                  @timokox
+/SECURITY.md                         @timokox
