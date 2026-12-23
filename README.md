@@ -159,7 +159,6 @@ WipelyUITests/                          ← UI-Tests (deferred)
 
 scripts/release.sh                     ← Build/Sign/Notarize-Pipeline
 appcast/appcast.xml                    ← Sparkle-Feed (wird hochgeladen)
-legal/wipely-site/                     ← Statische HTML-Seiten der Subdomain
 tests/manual/                          ← Manuelle Test-Checklisten pro Phase
 ```
 
