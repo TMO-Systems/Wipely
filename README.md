@@ -10,7 +10,7 @@ macOS-App, die für die Dauer einer Reinigung Tastatur, Trackpad und Display dei
 
 **Kostenlos und quelloffen:** alle Funktionen sind für alle frei, lizenziert unter der GPL-3.0.
 
-**Status:** 1.0.6 (Build 6) ist als signierter Download live. Dieses Repository enthält den Stand für Build 7, in dem Premium und Lizenzschlüssel entfernt sind.
+**Status:** 1.0.7 (Build 7), geprüft für macOS 27. Download: [Releases](https://github.com/TMO-Systems/Wipely/releases/latest).
 
 ## Sicherheit & Compliance
 

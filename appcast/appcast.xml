@@ -40,6 +40,32 @@
         <language>de</language>
 
         <item>
+            <title>Version 1.0 (Build 7)</title>
+            <pubDate>Wed, 23 Dec 2026 20:09:38 +0000</pubDate>
+            <sparkle:version>7</sparkle:version>
+            <sparkle:shortVersionString>1.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>26.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h2>Wipely 1.0 (Build 7) — alles kostenlos</h2>
+
+                <ul>
+                    <li><strong>Alles frei:</strong> Beliebig viele eigene Modi, alle Themes, die volle Statistik und der Log-Export stehen jetzt allen offen. Kein Kauf, kein Lizenzschlüssel.</li>
+
+                    <li><strong>Quelloffen:</strong> Wipely ist jetzt freie Software unter der GPL-3.0. Den Code findest du auf <a href="https://github.com/TMO-Systems/Wipely">GitHub</a>.</li>
+
+                    <li><strong>Sicherheit:</strong> Der Auto-Updater Sparkle ist auf Version 2.11.0 aktualisiert.</li>
+                </ul>
+
+                <p>Deine Reinigungs-Historie und eigenen Modi bleiben unverändert.</p>
+            ]]></description>
+            <enclosure
+                url="https://wipely.tmo-systems.de/Wipely-1.0-b7.dmg"
+                sparkle:edSignature="0gnayyxF3RjkiqmYItVo9WpX2u8g43PPjOQ6xoGiWvyYgLQDJuw0CfoH/mdjtl2EhGLZgFFpAbgVeoy38k/LAQ==" length="2082781"
+                type="application/octet-stream"
+            />
+        </item>
+
+        <item>
             <title>Version 1.0 (Build 6)</title>
             <pubDate>Wed, 25 Nov 2026 16:07:14 +0000</pubDate>
             <sparkle:version>6</sparkle:version>

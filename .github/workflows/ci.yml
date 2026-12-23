@@ -13,7 +13,8 @@ jobs:
   build-and-test:
     name: Build + Test
     # Intel-Runner: die arm64-Runner (macos-26) waren am 2026-12-23
-    # länger nicht verfügbar. Gebaut wird ohnehin für generic/macOS.
+    # länger nicht verfügbar. Der Runner kompiliert nur (arm64),
+    # ausgeführt wird dort nichts: Wipely läuft nur auf Apple Silicon.
     runs-on: macos-26-intel
     timeout-minutes: 30
 
