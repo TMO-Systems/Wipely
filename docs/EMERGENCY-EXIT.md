@@ -17,8 +17,8 @@ auf normale Weise beendet werden kann, dokumentieren wir hier alle
 
 Selbst wenn Wipely abstürzt oder „hängen bleibt":
 
-1. **Power-Button 3 Sekunden gedrückt halten** → System-Shutdown
-   (oder „Force Quit"-Dialog auf neueren Macs).
+1. **Ein-/Ausschalter lange gedrückt halten** → der Mac schaltet sich aus.
+   Nicht gesicherte Änderungen gehen verloren.
    - **Garantiert auf Kernel-Ebene** — Wipely kann das nicht
      blockieren, weil Power-Button-Events nicht via CGEventTap
      auf User-Space sichtbar sind.

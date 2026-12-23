@@ -2669,37 +2669,37 @@
         }
       }
     },
-    "Der Notfall-Exit per Power-Button (3 Sekunden drücken) ist immer verfügbar, unabhängig von diesen Einstellungen." : {
+    "Nur im Notfall: Ein-/Ausschalter lange gedrückt halten. Das schaltet den Mac aus, nicht gesicherte Änderungen gehen verloren." : {
       "comment" : "A description of the emergency exit button.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Der Notfall-Exit per Power-Button (3 Sekunden drücken) ist immer verfügbar, unabhängig von diesen Einstellungen."
+            "value" : "Nur im Notfall: Ein-/Ausschalter lange gedrückt halten. Das schaltet den Mac aus, nicht gesicherte Änderungen gehen verloren."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "The emergency exit via the power button (hold for 3 seconds) is always available, regardless of these settings."
+            "value" : "Emergency only: press and hold the power button. This turns off your Mac, and unsaved changes will be lost."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La salida de emergencia mediante el botón de encendido (mantener 3 segundos) está siempre disponible, independientemente de estos ajustes."
+            "value" : "Solo en caso de emergencia: mantén pulsado el botón de encendido. Esto apaga el Mac y se pierden los cambios no guardados."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La sortie d'urgence via le bouton d'alimentation (maintenir 3 secondes) reste toujours disponible, indépendamment de ces réglages."
+            "value" : "En cas d'urgence uniquement : maintiens le bouton d'alimentation enfoncé. Cela éteint le Mac et les modifications non enregistrées sont perdues."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L'uscita d'emergenza tramite il pulsante di accensione (tenere premuto 3 secondi) è sempre disponibile, indipendentemente da queste impostazioni."
+            "value" : "Solo in caso di emergenza: tieni premuto il pulsante di accensione. Il Mac si spegne e le modifiche non salvate vanno perse."
           }
         }
       }
@@ -9354,37 +9354,37 @@
         }
       }
     },
-    "Wipely sperrt Tastatur und Trackpad unbegrenzt. Entsperren geht in diesem Modus NUR, indem du das Ladekabel kurz abziehst und wieder einsteckst — unabhängig von deinen Einstellungen. Der Notfall-Power-Button (3 Sekunden) bleibt ebenfalls verfügbar." : {
+    "Wipely sperrt Tastatur und Trackpad unbegrenzt. Entsperren geht in diesem Modus NUR, indem du das Ladekabel kurz abziehst und wieder einsteckst — unabhängig von deinen Einstellungen. Nur im Notfall: Ein-/Ausschalter lange gedrückt halten. Das schaltet den Mac aus, nicht gesicherte Änderungen gehen verloren." : {
       "comment" : "Body of the infinity-mode confirmation dialog.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wipely sperrt Tastatur und Trackpad unbegrenzt. Entsperren geht in diesem Modus NUR, indem du das Ladekabel kurz abziehst und wieder einsteckst — unabhängig von deinen Einstellungen. Der Notfall-Power-Button (3 Sekunden) bleibt ebenfalls verfügbar."
+            "value" : "Wipely sperrt Tastatur und Trackpad unbegrenzt. Entsperren geht in diesem Modus NUR, indem du das Ladekabel kurz abziehst und wieder einsteckst — unabhängig von deinen Einstellungen. Nur im Notfall: Ein-/Ausschalter lange gedrückt halten. Das schaltet den Mac aus, nicht gesicherte Änderungen gehen verloren."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wipely will lock keyboard and trackpad indefinitely. Unlocking works ONLY by briefly unplugging and reconnecting the charger — regardless of your settings. The emergency power button (3 seconds) remains available."
+            "value" : "Wipely will lock keyboard and trackpad indefinitely. Unlocking works ONLY by briefly unplugging and reconnecting the charger — regardless of your settings. Emergency only: press and hold the power button. This turns off your Mac, and unsaved changes will be lost."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wipely bloquea teclado y trackpad sin límite. Para desbloquear, SOLO puedes desenchufar y volver a enchufar brevemente el cargador — independientemente de tus ajustes. El botón de encendido de emergencia (3 segundos) sigue disponible."
+            "value" : "Wipely bloquea teclado y trackpad sin límite. Para desbloquear, SOLO puedes desenchufar y volver a enchufar brevemente el cargador — independientemente de tus ajustes. Solo en caso de emergencia: mantén pulsado el botón de encendido. Esto apaga el Mac y se pierden los cambios no guardados."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wipely verrouille clavier et trackpad sans limite. Pour déverrouiller, tu dois UNIQUEMENT débrancher et rebrancher brièvement le chargeur — indépendamment de tes réglages. Le bouton d'alimentation d'urgence (3 secondes) reste disponible."
+            "value" : "Wipely verrouille clavier et trackpad sans limite. Pour déverrouiller, tu dois UNIQUEMENT débrancher et rebrancher brièvement le chargeur — indépendamment de tes réglages. En cas d'urgence uniquement : maintiens le bouton d'alimentation enfoncé. Cela éteint le Mac et les modifications non enregistrées sont perdues."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wipely blocca tastiera e trackpad a tempo indeterminato. Per sbloccare, PUOI SOLO scollegare e ricollegare brevemente il caricabatterie — indipendentemente dalle tue impostazioni. Il pulsante di accensione d'emergenza (3 secondi) resta disponibile."
+            "value" : "Wipely blocca tastiera e trackpad a tempo indeterminato. Per sbloccare, PUOI SOLO scollegare e ricollegare brevemente il caricabatterie — indipendentemente dalle tue impostazioni. Solo in caso di emergenza: tieni premuto il pulsante di accensione. Il Mac si spegne e le modifiche non salvate vanno perse."
           }
         }
       }
@@ -10122,37 +10122,37 @@
         }
       }
     },
-    "Zum vorzeitigen Beenden: Ladekabel kurz abziehen und wieder einstecken — oder den Power-Button 3 Sekunden drücken." : {
+    "Zum vorzeitigen Beenden: Ladekabel kurz abziehen und wieder einstecken." : {
       "comment" : "Tip on the final onboarding step describing the unlock paths.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zum vorzeitigen Beenden: Ladekabel kurz abziehen und wieder einstecken — oder den Power-Button 3 Sekunden drücken."
+            "value" : "Zum vorzeitigen Beenden: Ladekabel kurz abziehen und wieder einstecken."
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "To end early: briefly unplug and reconnect the charger — or hold the power button for 3 seconds."
+            "value" : "To end early: briefly unplug and reconnect the charger."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Para terminar antes: desenchufa y vuelve a enchufar brevemente el cargador — o mantén pulsado el botón de encendido 3 segundos."
+            "value" : "Para terminar antes: desenchufa y vuelve a enchufar brevemente el cargador."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pour terminer plus tôt : débranche et rebranche brièvement le chargeur — ou maintiens le bouton d'alimentation 3 secondes."
+            "value" : "Pour terminer plus tôt : débranche et rebranche brièvement le chargeur."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Per terminare prima: scollega e ricollega brevemente il caricabatterie — o tieni premuto il pulsante di accensione per 3 secondi."
+            "value" : "Per terminare prima: scollega e ricollega brevemente il caricabatterie."
           }
         }
       }

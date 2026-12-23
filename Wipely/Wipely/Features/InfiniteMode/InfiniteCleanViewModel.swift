@@ -4,7 +4,7 @@
 //
 //  ViewModel für den Unendlichkeits-Modus. Anders als QuickClean/FullClean
 //  gibt es hier keinen ablaufenden Timer — die Reinigung läuft, bis der
-//  User per Ladekabel-Zyklus oder Notfall-Power-Button abbricht.
+//  User per Ladekabel-Zyklus abbricht.
 //
 //  STATE
 //  Statt „phaseRemaining" halten wir „elapsed" — die verstrichene Zeit seit

@@ -296,7 +296,7 @@ struct MainWindowView: View {
             }
             Button("Abbrechen", role: .cancel) { }
         } message: {
-            Text("Wipely sperrt Tastatur und Trackpad unbegrenzt. Entsperren geht in diesem Modus NUR, indem du das Ladekabel kurz abziehst und wieder einsteckst — unabhängig von deinen Einstellungen. Der Notfall-Power-Button (3 Sekunden) bleibt ebenfalls verfügbar.")
+            Text("Wipely sperrt Tastatur und Trackpad unbegrenzt. Entsperren geht in diesem Modus NUR, indem du das Ladekabel kurz abziehst und wieder einsteckst — unabhängig von deinen Einstellungen. Nur im Notfall: Ein-/Ausschalter lange gedrückt halten. Das schaltet den Mac aus, nicht gesicherte Änderungen gehen verloren.")
         }
     }
 

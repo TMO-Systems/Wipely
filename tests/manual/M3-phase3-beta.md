@@ -76,7 +76,7 @@ Danach Wipely neu starten — Onboarding läuft von Anfang an, UserDefaults sind
 
 ## 7. M1.8 — Power-Button-Notfall-Exit
 
-- [ ] Während Reinigung Power-Button 3 Sekunden drücken → macOS zeigt Shutdown-Dialog, App beendet (Notfall-Pfad funktioniert)
+- [ ] Während Reinigung Ein-/Ausschalter lange gedrückt halten → Mac schaltet sich aus (nur Notausgang, vorher alles sichern)
 
 ## 8. M2.1/M2.2 — FullClean + Display-Phase
 
