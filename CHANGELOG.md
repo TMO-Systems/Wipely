@@ -4,7 +4,7 @@ Alle bemerkenswerten Änderungen an Wipely werden hier dokumentiert.
 Format orientiert sich lose an [Keep a Changelog](https://keepachangelog.com/de/1.1.0/);
 Versionsschema folgt [SemVer](https://semver.org/lang/de/).
 
-## [1.0.7] — unveröffentlicht
+## [1.0.7] — 2026-12-23
 
 ### Verändert
 
@@ -13,6 +13,7 @@ Versionsschema folgt [SemVer](https://semver.org/lang/de/).
   Statistik und der Log-Export stehen allen offen.
 - Alte Lizenz-Einträge im Schlüsselbund werden beim Start entfernt.
 - **Wipely ist freie Software** unter der GPL-3.0.
+- Die App wird nur noch für Apple Silicon gebaut.
 
 ### Sicherheit
 
