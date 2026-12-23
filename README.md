@@ -116,7 +116,7 @@ UI-Tests sind aktuell deferred — die manuellen Test-Checklisten in `tests/manu
 ## Wichtige Architektur-Entscheidungen, die nicht offensichtlich sind
 
 - **Kein Intern/Extern-Split bei Input-Blocking:** `cgSessionEventTap` führt alle HID-Events in einem Stream zusammen, Geräte-Herkunft ist ohne Privileged-Helper nicht zugänglich. Während der Reinigung sind alle Geräte gesperrt — auch externe.
-- **Touch ID (M1.6) gestrichen:** Der Touch-ID-Dialog kommt während aktiver Reinigung nicht zuverlässig in den Fokus. Verbleibende Unlock-Pfade: Timer-Ablauf, Ladekabel-Zyklus, Power-Button-3 s.
+- **Touch ID (M1.6) gestrichen:** Der Touch-ID-Dialog kommt während aktiver Reinigung nicht zuverlässig in den Fokus. Verbleibende Unlock-Pfade: Timer-Ablauf und Ladekabel-Zyklus. Langes Drücken des Ein-/Ausschalters schaltet den Mac aus und ist nur ein Notausgang.
 - **PIN als Unlock (M2.4) gestrichen:** Architektonisch unmöglich, weil der Input-Blocker alle Tastatur-Events sperrt — ein PIN-Eingabefeld bekäme keine Zeichen.
 - **Notifications/Reminders (M3.3) gestrichen:** Push-Notifications passen nicht zum Ritual-Charakter. „Du hast schon 7 Tage nicht geputzt" fühlt sich nach schlechtem Gewissen an, nicht nach Einladung.
 - **iCloud-Sync UI versteckt (Stand 2026-04-28):** Code vollständig vorhanden, aber Entitlements + UI raus, weil SwiftData unter macOS 26 das CloudKit-Mirroring trotz `cloudKitDatabase: .none` auto-startet und beim Container-Setup crasht.

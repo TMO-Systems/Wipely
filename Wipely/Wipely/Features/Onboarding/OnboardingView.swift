@@ -44,18 +44,17 @@ struct OnboardingView: View {
                 .padding(.horizontal, WipelySpacing.xl)
 
             // MARK: Content (Mitte)
-            Group {
-                switch viewModel.currentStep {
-                case .welcome:    WelcomeStep()
-                case .language:   LanguageStep()
-                case .appearance: AppearanceStep()
-                case .permission: PermissionStep()
-                case .autostart:  AutostartStep()
-                case .ready:      ReadyStep()
+            // Scrollt nur, wenn ein Schritt höher ist als das Fenster.
+            // Schritt-Indikator und Navigation bleiben dadurch immer sichtbar.
+            GeometryReader { proxy in
+                ScrollView {
+                    stepContent
+                        .padding(.horizontal, WipelySpacing.xl)
+                        .frame(maxWidth: .infinity, minHeight: proxy.size.height)
                 }
+                .scrollBounceBehavior(.basedOnSize)
+                .id(viewModel.currentStep)
             }
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .padding(.horizontal, WipelySpacing.xl)
 
             // MARK: Navigation (unten)
             NavigationBar(
@@ -68,7 +67,20 @@ struct OnboardingView: View {
             )
             .padding(WipelySpacing.l)
         }
-        .frame(minWidth: 640, minHeight: 520)
+        // Mindesthöhe passt auch auf die kleinste MacBook-Skalierung (1024 × 640).
+        .frame(minWidth: 640, idealWidth: 760, minHeight: 580, idealHeight: 680)
+    }
+
+    @ViewBuilder
+    private var stepContent: some View {
+        switch viewModel.currentStep {
+        case .welcome:    WelcomeStep()
+        case .language:   LanguageStep()
+        case .appearance: AppearanceStep()
+        case .permission: PermissionStep()
+        case .autostart:  AutostartStep()
+        case .ready:      ReadyStep()
+        }
     }
 
 
@@ -589,7 +601,7 @@ private struct ReadyStep: View {
 
             Text("""
                 Zum vorzeitigen Beenden: Ladekabel kurz abziehen und wieder \
-                einstecken — oder den Power-Button 3 Sekunden drücken.
+                einstecken.
                 """)
                 .font(WipelyFonts.tipText)
                 .foregroundStyle(WipelyColors.warmGray)

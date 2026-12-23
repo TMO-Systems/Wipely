@@ -74,7 +74,7 @@ struct SettingsView: View {
                 }
                 .accessibilityHint("Ob kurzes Abziehen und Wiedereinstecken des Ladekabels die Reinigung beendet")
 
-                Text("Der Notfall-Exit per Power-Button (3 Sekunden drücken) ist immer verfügbar, unabhängig von diesen Einstellungen.")
+                Text("Nur im Notfall: Ein-/Ausschalter lange gedrückt halten. Das schaltet den Mac aus, nicht gesicherte Änderungen gehen verloren.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .padding(.top, WipelySpacing.s)
